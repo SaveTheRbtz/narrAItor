@@ -1,0 +1,41 @@
+[agent]
+model = "gpt-5.5"
+reasoning_effort = "medium"
+max_turns = 8
+
+[agent.context.compaction]
+max_serialized_chars = 120000
+tail_turns = 100
+
+[agent.rag_query_selector]
+reasoning_effort = "low"
+max_turns = 1
+
+[storage]
+duckdb_path = "data/indexes/narraitor.duckdb"
+lance_dir = "data/indexes/lance"
+table_name = "chunks"
+embedding_dimension = 1024
+
+[qwen]
+embedding_model = "Qwen/Qwen3-Embedding-0.6B"
+reranker_model = "Qwen/Qwen3-Reranker-0.6B"
+device = "cuda"
+max_sequence_length = 3072
+batch_size = 16
+
+[retrieval]
+candidate_limit = 100
+return_limit = 5
+alpha = 0.5
+backlinks_limit = 10
+text_limit = 6000
+
+[voiceover]
+provider = "inworld"
+model = "inworld-tts-2"
+voice = "default-v511m5uwufh4hfltowhoxw__design-voice-4b7ef8e7"
+instructions = "speak as an old wise narrator in a low thoughtful voice with deliberate pauses calm curiosity and quiet dry wit"
+speed = 1.0
+delivery_mode = "CREATIVE"
+output_dir = "data/voiceover/lab"

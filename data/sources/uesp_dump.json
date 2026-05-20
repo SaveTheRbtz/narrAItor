@@ -1,0 +1,13 @@
+{
+  "name": "UESP MediaWiki current XML dump",
+  "source_page": "https://en.uesp.net/wiki/UESPWiki:Data_Dumps",
+  "dump_index_url": "https://dumps.uesp.net/",
+  "dump_url": "https://dumps.uesp.net/uespwiki-2026-05-03-current.xml.bz2",
+  "dump_filename": "uespwiki-2026-05-03-current.xml.bz2",
+  "content_length_bytes": 180636200,
+  "sha256": "49349c6e3f2e9db679910fe14dcd14127b87d7aeac47d7401d5af60fb0218f06",
+  "last_modified": "Sun, 03 May 2026 17:05:12 GMT",
+  "checked_at": "2026-05-14",
+  "local_path": "data/raw/uesp/uespwiki-2026-05-03-current.xml.bz2",
+  "notes": "The dump contains the current version of each UESP wiki page in MediaWiki XML format. It does not include images."
+}

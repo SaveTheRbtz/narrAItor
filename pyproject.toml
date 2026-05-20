@@ -1,0 +1,127 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "narraitor"
+version = "0.1.0"
+description = "AI narrator infrastructure for Skyrim."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "aiohttp>=3.13.5",
+    "click>=8.3.1",
+    "duckdb>=1.5.2",
+    "fastapi>=0.136.1",
+    "huggingface-hub>=1.14.0",
+    "httpx>=0.28.1",
+    "lancedb>=0.30.2",
+    "mwparserfromhell>=0.7.2",
+    "numpy>=2.3.5",
+    "openai-agents>=0.17.2",
+    "opentelemetry-api>=1.41.1",
+    "opentelemetry-exporter-otlp>=1.41.1",
+    "opentelemetry-instrumentation-fastapi>=0.62b1",
+    "opentelemetry-instrumentation-httpx>=0.62b1",
+    "opentelemetry-instrumentation-logging>=0.62b1",
+    "opentelemetry-instrumentation-openai-v2>=2.4b0",
+    "opentelemetry-sdk>=1.41.1",
+    "pyarrow>=24.0.0",
+    "pydantic>=2.13.4",
+    "python-dotenv>=1.2.2",
+    "rich>=15.0.0",
+    "rich-click>=1.9.7",
+    "sentence-transformers>=5.0.0",
+    "torch>=2.8.0",
+    "transformers>=4.51.0",
+    "uvicorn>=0.47.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+
+[project.scripts]
+narraitor-agent = "narraitor.agent.__main__:main"
+narraitor-uesp = "narraitor.uesp.__main__:main"
+narraitor-storage = "narraitor.storage.__main__:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18.2",
+    "pyright>=1.1.407",
+    "pytest>=9.0.3",
+    "ruff>=0.13.2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/narraitor"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "ANN",
+    "ARG",
+    "B",
+    "C4",
+    "DTZ",
+    "E",
+    "F",
+    "I",
+    "ISC",
+    "PIE",
+    "PL",
+    "PTH",
+    "RET",
+    "RUF",
+    "SIM",
+    "T201",
+    "UP",
+]
+ignore = [
+    "ANN401",
+]
+
+[tool.ruff.format]
+indent-style = "space"
+line-ending = "auto"
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.14"
+mypy_path = ["src", "typings"]
+packages = ["narraitor"]
+strict = true
+show_error_codes = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["lancedb", "lancedb.pydantic"]
+ignore_missing_imports = true
+
+[tool.pyright]
+include = ["src", "tests"]
+stubPath = "typings"
+exclude = [
+    "**/node_modules",
+    "**/__pycache__",
+    "**/.*",
+    ".venv",
+    "data/raw",
+    "data/indexes",
+]
+pythonVersion = "3.14"
+pythonPlatform = "Windows"
+typeCheckingMode = "strict"
+venvPath = "."
+venv = ".venv"

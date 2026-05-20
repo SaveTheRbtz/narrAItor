@@ -1,0 +1,47 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.mypy_cache/
+.pyright/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.env
+.env.*
+!.env.example
+config/agent.toml
+config/*.local.toml
+!config/agent.example.toml
+
+# Large local data artifacts
+data/raw/
+data/indexes/
+data/voiceover/
+data/*.log
+src/narraitor/agent/ui/openapi.json
+
+# Local tool runtime logs
+tools/*.log
+
+# Skyrim integration build artifacts
+integrations/skyrim/skse/build*/
+integrations/skyrim/skse/out/
+integrations/skyrim/skse/vcpkg_installed/
+integrations/skyrim/skse/.vs/
+integrations/skyrim/skse/CMakeUserPresets.json
+integrations/skyrim/skse/**/*.dll
+integrations/skyrim/skse/**/*.pdb
+integrations/skyrim/skse/**/*.lib
+integrations/skyrim/skse/**/*.exp
+integrations/skyrim/skse/**/*.ilk
+integrations/skyrim/dist/
+integrations/skyrim/papyrus/Compiled/
+integrations/skyrim/papyrus/Output/
+integrations/skyrim/papyrus/**/*.pex
+integrations/skyrim/papyrus/**/*.log

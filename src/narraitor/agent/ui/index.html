@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>narrAItor Agent</title>
+    <link rel="stylesheet" href="/ui/styles.css?v=13" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="Playthrough sessions">
+        <div class="brand">
+          <div>
+            <h1>Cassian Flow</h1>
+            <p>narrAItor agent runtime</p>
+          </div>
+          <div class="brand-actions" aria-label="Refresh controls">
+            <button
+              id="refresh"
+              class="icon-button refresh-now"
+              type="button"
+              title="Refresh now (R)"
+              aria-label="Refresh now (R)"
+            >
+              R
+            </button>
+            <button
+              id="auto-refresh"
+              class="auto-refresh-button"
+              type="button"
+              title="Auto-refresh on"
+              aria-label="Auto-refresh"
+              aria-pressed="true"
+            >
+              <svg class="auto-refresh-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6v5h-5" />
+                <path d="M4 18v-5h5" />
+                <path d="M6.1 9a7 7 0 0 1 11.5-2.7L20 11" />
+                <path d="M17.9 15a7 7 0 0 1-11.5 2.7L4 13" />
+              </svg>
+              <span class="auto-refresh-dot" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <label class="search">
+          <span>Filter</span>
+          <input id="session-filter" type="search" placeholder="Session or save" />
+        </label>
+
+        <div class="sidebar-section">
+          <div class="section-title">Sessions</div>
+          <div id="sessions" class="session-list"></div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="toolbar">
+          <div class="toolbar-title">
+            <button
+              id="sidebar-toggle"
+              class="nav-toggle"
+              type="button"
+              title="Hide sessions"
+              aria-label="Toggle sessions sidebar"
+              aria-expanded="true"
+            >
+              <svg class="nav-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 5h16v14H4z" />
+                <path d="M9 5v14" />
+                <path d="m15 9-3 3 3 3" />
+              </svg>
+              <span>Sessions</span>
+            </button>
+            <div>
+              <div id="current-session" class="eyebrow">No session selected</div>
+              <h2>Timeline</h2>
+            </div>
+          </div>
+        </header>
+
+        <section id="summary" class="summary-grid" aria-label="Session summary"></section>
+
+        <section class="content-grid">
+          <div class="timeline-column">
+            <div class="panel-header">
+              <div>
+                <h3>Canonical Runs</h3>
+                <p>Event batches and narrator replies.</p>
+              </div>
+            </div>
+            <div id="runs" class="timeline"></div>
+          </div>
+
+          <div
+            id="pane-resizer"
+            class="pane-resizer"
+            role="separator"
+            aria-label="Resize run flow panel"
+            aria-orientation="vertical"
+            tabindex="0"
+            title="Drag to resize. Double-click to reset."
+          ></div>
+
+          <aside class="inspector" aria-label="Run inspector">
+            <div class="panel-header">
+              <div>
+                <h3>Run Flow</h3>
+                <p id="inspector-subtitle">Select a run to inspect.</p>
+              </div>
+              <button id="close-inspector" class="icon-button" type="button" title="Hide inspector">
+                X
+              </button>
+            </div>
+            <div id="run-detail" class="run-detail empty">
+              <div class="empty-state">No run selected.</div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="/ui/app.js?v=14" type="module"></script>
+  </body>
+</html>

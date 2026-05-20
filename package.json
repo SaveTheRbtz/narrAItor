@@ -1,0 +1,24 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "npm run generate:api && npm run typecheck && esbuild src/narraitor/agent/ui/app.ts --bundle --format=esm --target=es2022 --outfile=src/narraitor/agent/ui/app.js",
+    "check": "npm run generate:api && npm run typecheck && npm run lint && npm run format:check",
+    "format:check": "prettier --check package.json package-lock.json tsconfig.json eslint.config.mjs .prettierrc.json src/narraitor/agent/ui/app.ts src/narraitor/agent/ui/api-types.ts src/narraitor/agent/ui/index.html src/narraitor/agent/ui/styles.css",
+    "format:write": "prettier --write package.json package-lock.json tsconfig.json eslint.config.mjs .prettierrc.json src/narraitor/agent/ui/app.ts src/narraitor/agent/ui/api-types.ts src/narraitor/agent/ui/index.html src/narraitor/agent/ui/styles.css",
+    "generate:api": "uv run python tools/export_agent_openapi.py > src/narraitor/agent/ui/openapi.json && openapi-typescript src/narraitor/agent/ui/openapi.json -o src/narraitor/agent/ui/api-types.ts && prettier --write src/narraitor/agent/ui/api-types.ts",
+    "lint": "eslint src/narraitor/agent/ui/app.ts src/narraitor/agent/ui/api-types.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.28.0",
+    "eslint": "^10.4.0",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.8.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.59.4"
+  },
+  "dependencies": {
+    "uhtml": "^5.0.9"
+  }
+}

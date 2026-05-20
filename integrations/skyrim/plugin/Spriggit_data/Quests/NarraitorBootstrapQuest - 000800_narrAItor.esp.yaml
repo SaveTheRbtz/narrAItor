@@ -1,0 +1,35 @@
+FormKey: 000800:narrAItor.esp
+EditorID: NarraitorBootstrapQuest
+VirtualMachineAdapter:
+  FileName: ''
+  Aliases:
+  - Property:
+      Name: ''
+      Object: 000800:narrAItor.esp
+      Alias: 0
+    Scripts:
+    - Name: NarraitorPlayerAlias
+      Properties:
+      - MutagenObjectType: ScriptStringProperty
+        Name: SessionId
+        Data: skyrim
+      - MutagenObjectType: ScriptStringProperty
+        Name: SaveId
+        Data: default
+Flags:
+- StartGameEnabled
+Type: Misc
+Filter: narrAItor\
+NextAliasID: 2
+Aliases:
+- Name: PlayerRef
+  Flags: []
+  ForcedReference: 000014:Skyrim.esm
+  VoiceTypes: Null
+- ID: 1
+  Name: Narrator
+  Flags:
+  - Optional
+  - AllowReserved
+  ForcedReference: 000803:narrAItor.esp
+  VoiceTypes: Null
