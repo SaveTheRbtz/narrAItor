@@ -2,6 +2,11 @@
 
 AI narrator infrastructure for Skyrim.
 
+https://github.com/user-attachments/assets/cbc1ff4b-8b4c-4513-aeee-4633aa1934c9
+
+https://github.com/user-attachments/assets/6a45bd87-0df8-4b20-acf8-cb4e996f7f3b
+
+
 ## Setup
 
 This project targets Python 3.14 and uses `uv`.
