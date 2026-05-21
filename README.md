@@ -1,6 +1,9 @@
 # narrAItor
 
-AI narrator infrastructure for Skyrim.
+narrAItor is an AI narration backend for Skyrim. It combines a live event
+stream from the game with a DuckDB state database, LanceDB hybrid search over a
+UESP wiki dump, model-initiated tool calls, and Inworld TTS 2 voice-over to
+produce context-aware narration that can respond to what is happening in-game.
 
 https://github.com/user-attachments/assets/cbc1ff4b-8b4c-4513-aeee-4633aa1934c9
 
